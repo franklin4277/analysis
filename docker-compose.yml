@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  forex-analyzer:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    volumes:
+      - ./forex_analyzer:/app
+      # Mount MT5 data directory if available
+      # - /path/to/mt5/data:/mt5
