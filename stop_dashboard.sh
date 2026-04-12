@@ -1,3 +1,3 @@
 #!/bin/bash
-pkill -f "web_dashboard.py"
+pkill -f "forex_analyzer.web_dashboard"
 echo "Dashboard stopped"

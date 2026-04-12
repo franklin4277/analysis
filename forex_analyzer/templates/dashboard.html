@@ -16,7 +16,10 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a1a;
+            background:
+                radial-gradient(circle at top left, rgba(52, 152, 219, 0.14), transparent 28%),
+                radial-gradient(circle at top right, rgba(39, 174, 96, 0.10), transparent 24%),
+                linear-gradient(180deg, #11161c 0%, #151b23 40%, #0f141a 100%);
             color: #e0e0e0;
             line-height: 1.6;
         }
@@ -31,9 +34,11 @@
             text-align: center;
             margin-bottom: 30px;
             padding: 20px;
-            background: linear-gradient(135deg, #2c3e50, #34495e);
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.96), rgba(52, 73, 94, 0.94));
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+            backdrop-filter: blur(8px);
         }
 
         .header h1 {
@@ -67,17 +72,70 @@
         }
 
         .chart-container {
-            background: #2c2c2c;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            position: relative;
+            background: linear-gradient(180deg, rgba(39, 52, 66, 0.98), rgba(30, 39, 49, 0.98));
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.32);
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at top left, rgba(52, 152, 219, 0.16), transparent 28%),
+                radial-gradient(circle at bottom right, rgba(39, 174, 96, 0.08), transparent 30%);
+            pointer-events: none;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .chart-subtitle {
+            margin-top: 4px;
+            color: #b8c4d1;
+            font-size: 0.9rem;
+        }
+
+        .chart-badge {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.18), rgba(39, 174, 96, 0.14));
+            border: 1px solid rgba(125, 211, 252, 0.28);
+            color: #ecfeff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .chart-stage {
+            position: relative;
+            height: 560px;
+            z-index: 1;
         }
 
         .signal-panel {
-            background: #2c2c2c;
-            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(39, 52, 66, 0.98), rgba(30, 39, 49, 0.98));
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 18px;
             padding: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.32);
             height: fit-content;
         }
 
@@ -105,6 +163,9 @@
         .status-b { background: #f39c12; color: white; }
         .status-c { background: #e74c3c; color: white; }
         .status-none { background: #95a5a6; color: white; }
+        .status-a, .status-b, .status-c, .status-none {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+        }
 
         .signal-details {
             margin-bottom: 20px;
@@ -147,11 +208,39 @@
             border-radius: 5px;
         }
 
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 140px;
+        }
+
+        .filter-label {
+            color: #bdc3c7;
+            font-size: 0.8em;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+
+        .filter-control {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #555;
+            background: #1f1f1f;
+            color: #e0e0e0;
+        }
+
         .controls {
             display: flex;
             gap: 10px;
             margin-bottom: 20px;
             flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .controls-live-only #optimizeBtn,
+        .controls-live-only #retrainBtn {
+            display: none;
         }
 
         .btn {
@@ -186,11 +275,12 @@
         .status-error { background: #e74c3c; color: white; }
 
         .backtest-section {
-            background: #2c2c2c;
-            border-radius: 10px;
+            background: linear-gradient(180deg, rgba(39, 52, 66, 0.98), rgba(30, 39, 49, 0.98));
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 18px;
             padding: 20px;
             margin-top: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.32);
         }
 
         .backtest-header {
@@ -208,10 +298,16 @@
         }
 
         .stat-card {
-            background: #34495e;
+            background: linear-gradient(180deg, rgba(52, 73, 94, 0.96), rgba(44, 62, 80, 0.96));
+            border: 1px solid rgba(255,255,255,0.05);
             padding: 15px;
-            border-radius: 8px;
+            border-radius: 12px;
             text-align: center;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .stat-value {
+            text-shadow: 0 0 18px rgba(52, 152, 219, 0.14);
         }
 
         .stat-value {
@@ -231,14 +327,99 @@
             overflow-y: auto;
         }
 
+        .setup-breakdown {
+            margin-top: 20px;
+        }
+
+        .setup-summary-item {
+            background: rgba(52, 73, 94, 0.92);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .family-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .family-card {
+            background: linear-gradient(135deg, #2f4354, #34495e);
+            border: 1px solid #46627b;
+            border-radius: 8px;
+            padding: 14px;
+        }
+
+        .family-card-title {
+            font-weight: bold;
+            color: #ecf0f1;
+            margin-bottom: 6px;
+        }
+
+        .family-card-metric {
+            color: #bdc3c7;
+            font-size: 0.92em;
+            margin-top: 2px;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+        }
+
+        .filter-row select {
+            background: #34495e;
+            color: #ecf0f1;
+            border: 1px solid #4a6278;
+            border-radius: 6px;
+            padding: 10px 12px;
+            min-width: 180px;
+        }
+
+        .trade-table-wrap {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+
+        .trade-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .trade-table th,
+        .trade-table td {
+            border-bottom: 1px solid #444;
+            padding: 10px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .trade-table th {
+            color: #bdc3c7;
+            background: #243341;
+            position: sticky;
+            top: 0;
+        }
+
+        .notes-cell {
+            max-width: 420px;
+            white-space: normal;
+        }
+
         .trade-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 10px;
             margin-bottom: 5px;
-            background: #34495e;
-            border-radius: 5px;
+            background: rgba(52, 73, 94, 0.92);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 8px;
         }
 
         .trade-time { flex: 1; }
@@ -266,6 +447,10 @@
             .btn {
                 width: 100%;
             }
+
+            .chart-stage {
+                height: 420px;
+            }
         }
     </style>
 </head>
@@ -273,23 +458,93 @@
     <div class="container">
         <div class="header">
             <h1>Forex Smart Money Analyzer</h1>
-            <div class="subtitle">Real-time analysis for {{ symbol }} {{ timeframe }}
+            <div class="subtitle">Real-time analysis for <span id="dashboardSymbol">{{ symbol }}</span> <span id="dashboardTimeframe">{{ timeframe }}</span>
                 <span class="mode-indicator mode-{{ 'demo' if mode == 'Demo Mode' else 'live' }}">{{ mode }}</span>
             </div>
         </div>
 
-        <div class="controls">
+        <div class="controls controls-live-only">
             <button id="refreshBtn" class="btn btn-primary">Refresh Signal</button>
             <button id="startMonitorBtn" class="btn btn-success">Start Monitoring</button>
             <button id="stopMonitorBtn" class="btn btn-danger">Stop Monitoring</button>
             <button id="loadBacktestBtn" class="btn btn-secondary">Load Backtest</button>
+            <button id="optimizeBtn" class="btn btn-secondary">Optimize Strategy</button>
+            <button id="retrainBtn" class="btn btn-secondary">Retrain Recent Model</button>
+        </div>
+
+        <div class="backtest-section" style="margin-top: 0;">
+            <div class="backtest-header">
+                <h2>Runtime Setup Filters</h2>
+            </div>
+            <div class="filter-row">
+                <div class="filter-group" style="min-width: 160px;">
+                    <span class="filter-label">Symbol</span>
+                    <input id="runtimeSymbol" class="filter-control" type="text" placeholder="EURUSD">
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Timeframe</span>
+                    <select id="runtimeTimeframe" class="filter-control">
+                    <option value="M5">M5</option>
+                    <option value="M15">M15</option>
+                    <option value="M30">M30</option>
+                    <option value="H1">H1</option>
+                    <option value="H4">H4</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Backtest days</span>
+                    <input id="runtimeBacktestDays" class="filter-control" type="number" min="1" step="1" value="30">
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Backtest bars</span>
+                    <input id="runtimeBacktestBars" class="filter-control" type="number" min="1" step="1" value="300">
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Session mode</span>
+                    <select id="runtimeSessionFilter" class="filter-control">
+                    <option value="all" selected>All candles</option>
+                    <option value="Asian">Asian only</option>
+                    <option value="London">London only</option>
+                    <option value="New York">New York only</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Setup family</span>
+                    <select id="runtimeSetupFocus" class="filter-control">
+                    <option value="">All Setup Families</option>
+                    <option value="POC">POC</option>
+                    <option value="VAH/VAL Break">VAH/VAL Break</option>
+                    <option value="Liquidity Sweep Reversal">Liquidity Sweep Reversal</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <span class="filter-label">Min RR</span>
+                    <select id="runtimeMinRR" class="filter-control">
+                    <option value="1.0">Min RR 1.0</option>
+                    <option value="1.2" selected>Min RR 1.2</option>
+                    <option value="1.5">Min RR 1.5</option>
+                    <option value="2.0">Min RR 2.0</option>
+                    </select>
+                </div>
+                <button id="applyRuntimeFiltersBtn" class="btn btn-primary">Apply Filters</button>
+            </div>
+            <div id="runtimeSettingsText" style="color: #bdc3c7;"></div>
         </div>
 
         <div id="statusMessage"></div>
 
         <div class="dashboard-grid">
             <div class="chart-container">
-                <canvas id="priceChart"></canvas>
+                <div class="chart-header">
+                    <div>
+                        <div class="chart-title">Live Price Action</div>
+                        <div id="chartSubtitle" class="chart-subtitle">Loading chart data...</div>
+                    </div>
+                    <div id="chartBadge" class="chart-badge">All candles</div>
+                </div>
+                <div class="chart-stage">
+                    <canvas id="priceChart"></canvas>
+                </div>
             </div>
 
             <div class="signal-panel">
@@ -308,6 +563,10 @@
                         <span id="setupValue" class="detail-value">-</span>
                     </div>
                     <div class="detail-row">
+                        <span class="detail-label">Family:</span>
+                        <span id="familyValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
                         <span class="detail-label">Grade:</span>
                         <span id="gradeValue" class="detail-value">-</span>
                     </div>
@@ -324,12 +583,56 @@
                         <span id="stopLossValue" class="detail-value">-</span>
                     </div>
                     <div class="detail-row">
+                        <span class="detail-label">Primary Target:</span>
+                        <span id="primaryTargetValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Target RR:</span>
+                        <span id="targetRRValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">FVG:</span>
+                        <span id="fvgValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Order Block:</span>
+                        <span id="orderBlockValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Breaker Block:</span>
+                        <span id="breakerBlockValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
                         <span class="detail-label">Session:</span>
                         <span id="sessionValue" class="detail-value">-</span>
                     </div>
                     <div class="detail-row">
+                        <span class="detail-label">Session Rule:</span>
+                        <span id="sessionRuleValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
                         <span class="detail-label">Price Position:</span>
                         <span id="pricePositionValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Model Mode:</span>
+                        <span id="modelModeValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Market Regime:</span>
+                        <span id="marketRegimeValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">MTF Confluence:</span>
+                        <span id="mtfConfluenceValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">ML Confidence:</span>
+                        <span id="mlConfidenceValue" class="detail-value">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Training Samples:</span>
+                        <span id="trainingSamplesValue" class="detail-value">-</span>
                     </div>
                 </div>
 
@@ -368,15 +671,20 @@
             </div>
         </div>
 
-        <div id="backtestSection" class="backtest-section" style="display: none;">
+        <div id="backtestSection" class="backtest-section">
             <div class="backtest-header">
                 <h2>Backtest Results</h2>
             </div>
+            <div id="backtestSummaryLabel" style="margin-bottom: 12px; color: #bdc3c7;"></div>
 
             <div class="backtest-stats">
                 <div class="stat-card">
                     <div id="totalSignalsValue" class="stat-value">-</div>
                     <div class="stat-label">Total Signals</div>
+                </div>
+                <div class="stat-card">
+                    <div id="sessionModeValue" class="stat-value">-</div>
+                    <div class="stat-label">Session Mode</div>
                 </div>
                 <div class="stat-card">
                     <div id="winRateValue" class="stat-value">-</div>
@@ -396,6 +704,140 @@
             <div id="recentTrades" class="recent-trades">
                 <!-- Trade items will be populated here -->
             </div>
+
+            <div class="setup-breakdown">
+                <h3>Quality Setups</h3>
+                <div id="qualitySummary" class="recent-trades"></div>
+            </div>
+
+            <div class="setup-breakdown">
+                <h3>Setup Breakdown</h3>
+                <div id="setupBreakdown"></div>
+            </div>
+
+            <div class="setup-breakdown">
+                <h3>Setup Families</h3>
+                <div id="familyBreakdown"></div>
+            </div>
+
+            <div class="setup-breakdown">
+                <h3>Detailed Backtest View</h3>
+                <div class="filter-row">
+                    <select id="outcomeFilter">
+                        <option value="all">All Outcomes</option>
+                        <option value="win">Wins</option>
+                        <option value="loss">Losses</option>
+                        <option value="pending">Pending</option>
+                    </select>
+                    <select id="gradeFilter">
+                        <option value="all">All Grades</option>
+                        <option value="A">Grade A</option>
+                        <option value="B">Grade B</option>
+                        <option value="C">Grade C</option>
+                    </select>
+                    <select id="qualityFilter">
+                        <option value="all">All Quality</option>
+                        <option value="quality">A/B Quality Setups</option>
+                        <option value="recommended">Recommended Only</option>
+                    </select>
+                    <select id="familyFilter">
+                        <option value="all">All Families</option>
+                    </select>
+                    <select id="setupFilter">
+                        <option value="all">All Setup Types</option>
+                    </select>
+                </div>
+                <div id="detailCount" style="margin-bottom: 10px; color: #bdc3c7;"></div>
+                <div class="trade-table-wrap">
+                    <table class="trade-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Family</th>
+                                <th>Setup</th>
+                                <th>Grade</th>
+                                <th>Outcome</th>
+                                <th>Bias</th>
+                                <th>RR</th>
+                                <th>Hit</th>
+                                <th>SMC Tags</th>
+                                <th>Order Block</th>
+                                <th>Breaker Block</th>
+                                <th>FVG</th>
+                                <th>Entry</th>
+                                <th>Key Level</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tradeTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="analyticsSection" class="backtest-section" style="display: none;">
+            <div class="backtest-header">
+                <h2>Live Signal Analytics</h2>
+            </div>
+            <div class="backtest-stats">
+                <div class="stat-card">
+                    <div id="analyticsTotalSignals" class="stat-value">-</div>
+                    <div class="stat-label">Logged Signals</div>
+                </div>
+                <div class="stat-card">
+                    <div id="analyticsRecommended" class="stat-value">-</div>
+                    <div class="stat-label">Recommended</div>
+                </div>
+                <div class="stat-card">
+                    <div id="analyticsGrades" class="stat-value">-</div>
+                    <div class="stat-label">A/B/C</div>
+                </div>
+                <div class="stat-card">
+                    <div id="analyticsModes" class="stat-value">-</div>
+                    <div class="stat-label">Rule/ML</div>
+                </div>
+                <div class="stat-card">
+                    <div id="analyticsOutcomes" class="stat-value">-</div>
+                    <div class="stat-label">Win/Loss/Pending</div>
+                </div>
+            </div>
+            <div class="setup-breakdown">
+                <h3>Family Performance</h3>
+                <div id="familyAnalytics" class="family-card-grid"></div>
+            </div>
+        </div>
+
+        <div id="journalSection" class="backtest-section" style="display: none;">
+            <div class="backtest-header">
+                <h2>Outcome Journal</h2>
+            </div>
+            <div class="backtest-stats">
+                <div class="stat-card">
+                    <div id="journalTotalValue" class="stat-value">-</div>
+                    <div class="stat-label">Journal Entries</div>
+                </div>
+                <div class="stat-card">
+                    <div id="journalWinRateValue" class="stat-value">-</div>
+                    <div class="stat-label">Win Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div id="journalOutcomeValue" class="stat-value">-</div>
+                    <div class="stat-label">Win/Loss/Pending</div>
+                </div>
+                <div class="stat-card">
+                    <div id="journalFamiliesValue" class="stat-value">-</div>
+                    <div class="stat-label">Families</div>
+                </div>
+            </div>
+            <div id="journalRecent" class="recent-trades"></div>
+        </div>
+
+        <div id="optimizationSection" class="backtest-section" style="display: none;">
+            <div class="backtest-header">
+                <h2>Strategy Optimization</h2>
+            </div>
+            <div id="optimizationSummary" style="margin-bottom: 12px;"></div>
+            <div id="optimizationCycles"></div>
         </div>
     </div>
 
@@ -404,6 +846,8 @@
         let priceChart = null;
         let currentSignal = null;
         let backtestData = [];
+        let backtestSummary = {};
+        let outcomeJournalData = [];
 
         // Initialize chart
         function initChart() {
@@ -498,9 +942,10 @@
         // Load initial data
         async function loadInitialData() {
             try {
-                const [signalResponse, chartResponse] = await Promise.all([
+                const [signalResponse, chartResponse, settingsResponse] = await Promise.all([
                     fetch('/api/signal'),
-                    fetch('/api/chart-data')
+                    fetch('/api/chart-data'),
+                    fetch('/api/settings')
                 ]);
 
                 if (signalResponse.ok) {
@@ -511,6 +956,11 @@
                 if (chartResponse.ok) {
                     const chartData = await chartResponse.json();
                     updateChart(chartData);
+                }
+
+                if (settingsResponse.ok) {
+                    const settings = await settingsResponse.json();
+                    updateRuntimeSettingsDisplay(settings);
                 }
             } catch (error) {
                 showStatus('Error loading initial data: ' + error.message, 'error');
@@ -529,14 +979,51 @@
             // Update details
             document.getElementById('biasValue').textContent = signal.bias || '-';
             document.getElementById('setupValue').textContent = signal.setup_type || '-';
+            document.getElementById('familyValue').textContent = signal.analysis_context?.setup_family || '-';
             document.getElementById('gradeValue').textContent = signal.grade || '-';
             document.getElementById('recommendedValue').textContent = signal.recommended ? 'Yes' : 'No';
             document.getElementById('entryZoneValue').textContent = signal.entry_zone ?
                 `${signal.entry_zone[0].toFixed(5)} - ${signal.entry_zone[1].toFixed(5)}` : '-';
             document.getElementById('stopLossValue').textContent = signal.stop_loss ?
                 signal.stop_loss.toFixed(5) : '-';
+            document.getElementById('primaryTargetValue').textContent = signal.analysis_context?.trade_plan?.primary_target !== undefined ?
+                Number(signal.analysis_context.trade_plan.primary_target).toFixed(5) : '-';
+            document.getElementById('targetRRValue').textContent = signal.analysis_context?.trade_plan?.target_rr !== undefined &&
+                signal.analysis_context?.trade_plan?.target_rr !== null ?
+                Number(signal.analysis_context.trade_plan.target_rr).toFixed(2) : '-';
+            const fvg = signal.analysis_context?.smc?.fair_value_gap;
+            document.getElementById('fvgValue').textContent = fvg
+                ? `${fvg.direction || '-'} ${Number(fvg.low).toFixed(5)} - ${Number(fvg.high).toFixed(5)}`
+                : '-';
+            const ob = signal.analysis_context?.smc?.order_block;
+            document.getElementById('orderBlockValue').textContent = ob
+                ? `${ob.direction || '-'} ${Number(ob.low).toFixed(5)} - ${Number(ob.high).toFixed(5)}`
+                : '-';
+            const bb = signal.analysis_context?.smc?.breaker_block;
+            document.getElementById('breakerBlockValue').textContent = bb
+                ? `${bb.direction || '-'} ${Number(bb.low).toFixed(5)} - ${Number(bb.high).toFixed(5)}`
+                : '-';
             document.getElementById('sessionValue').textContent = signal.session_info?.current_session || '-';
+            const sessionContext = signal.analysis_context?.session_context || {};
+            document.getElementById('sessionRuleValue').textContent = sessionContext.session_note
+                ? `${sessionContext.session_note} [${(sessionContext.allowed_sessions || []).join(', ') || 'n/a'}]`
+                : (sessionContext.session_allowed === false ? 'Blocked by session rule' : '-');
             document.getElementById('pricePositionValue').textContent = signal.price_position || '-';
+            document.getElementById('modelModeValue').textContent = signal.analysis_context?.model_mode || '-';
+            document.getElementById('marketRegimeValue').textContent = signal.analysis_context?.market_regime || '-';
+            const mtf = signal.analysis_context?.multi_timeframe_confluence || signal.analysis_context?.higher_timeframe || {};
+            const mtfScore = mtf.confluence_score !== undefined ? Number(mtf.confluence_score).toFixed(2) : '-';
+            const mtfRequired = mtf.required_depth !== undefined ? mtf.required_depth : (Array.isArray(mtf.chain) ? mtf.chain.length : 0);
+            const mtfAchieved = Array.isArray(mtf.chain) ? mtf.chain.length : 0;
+            const mtfChain = Array.isArray(mtf.chain)
+                ? mtf.chain.map(item => `${item.timeframe || '?'}:${item.bias || 'unknown'}`).join(' > ')
+                : '';
+            document.getElementById('mtfConfluenceValue').textContent = mtfChain
+                ? `${mtfScore} | ${mtfAchieved}/${mtfRequired} | ${mtfChain}`
+                : `${mtfScore} | ${mtfAchieved}/${mtfRequired}`;
+            document.getElementById('mlConfidenceValue').textContent = signal.analysis_context?.ml_confidence !== undefined ?
+                Number(signal.analysis_context.ml_confidence).toFixed(2) : '-';
+            document.getElementById('trainingSamplesValue').textContent = signal.analysis_context?.training_samples ?? '-';
 
             // Update levels
             const levels = signal.active_levels || {};
@@ -548,6 +1035,82 @@
 
             // Update notes
             document.getElementById('notesValue').textContent = signal.notes || 'No notes available';
+        }
+
+        async function loadAnalytics() {
+            try {
+                const response = await fetch('/api/analytics');
+                if (!response.ok) {
+                    throw new Error('Failed to load analytics');
+                }
+                const analytics = await response.json();
+                const grades = analytics.grade_counts || {};
+                const modes = analytics.model_mode_counts || {};
+                const outcomes = analytics.outcome_counts || {};
+                document.getElementById('analyticsTotalSignals').textContent = analytics.total_signals ?? 0;
+                document.getElementById('analyticsRecommended').textContent = analytics.recommended_count ?? 0;
+                document.getElementById('analyticsGrades').textContent = `${grades.A ?? 0}/${grades.B ?? 0}/${grades.C ?? 0}`;
+                document.getElementById('analyticsModes').textContent =
+                    `${modes['rule-only'] ?? 0}/${modes['ml-assisted'] ?? 0}`;
+                document.getElementById('analyticsOutcomes').textContent =
+                    `${outcomes.win ?? 0}/${outcomes.loss ?? 0}/${outcomes.pending ?? 0}`;
+
+                const familyAnalytics = document.getElementById('familyAnalytics');
+                const familyBreakdown = analytics.family_breakdown || {};
+                familyAnalytics.innerHTML = '';
+                Object.entries(familyBreakdown).forEach(([family, stats]) => {
+                    const card = document.createElement('div');
+                    card.className = 'family-card';
+                    card.innerHTML = `
+                        <div class="family-card-title">${family}</div>
+                        <div class="family-card-metric">Win rate: ${Number(stats.win_rate ?? 0).toFixed(1)}%</div>
+                        <div class="family-card-metric">Total: ${stats.total ?? 0}</div>
+                        <div class="family-card-metric">Wins: ${stats.wins ?? 0} | Losses: ${stats.losses ?? 0} | Pending: ${stats.pending ?? 0}</div>
+                        <div class="family-card-metric">Share: ${Number(stats.share_of_setups ?? 0).toFixed(1)}%</div>
+                    `;
+                    familyAnalytics.appendChild(card);
+                });
+            } catch (error) {
+                showStatus('Error loading analytics: ' + error.message, 'error');
+            }
+        }
+
+        async function loadOutcomeJournal() {
+            try {
+                const response = await fetch('/api/outcome-journal');
+                if (!response.ok) {
+                    throw new Error('Failed to load outcome journal');
+                }
+                const journal = await response.json();
+                outcomeJournalData = journal.recent || [];
+                const decided = outcomeJournalData.filter(item => item.outcome === 'win' || item.outcome === 'loss');
+                const wins = decided.filter(item => item.outcome === 'win').length;
+                const winRate = decided.length ? ((wins / decided.length) * 100).toFixed(1) : '0.0';
+                const outcomes = journal.outcome_counts || {};
+                const familyCount = Object.keys(journal.family_breakdown || {}).length;
+                document.getElementById('journalTotalValue').textContent = journal.total_signals ?? 0;
+                document.getElementById('journalWinRateValue').textContent = `${winRate}%`;
+                document.getElementById('journalOutcomeValue').textContent =
+                    `${outcomes.win ?? 0}/${outcomes.loss ?? 0}/${outcomes.pending ?? 0}`;
+                document.getElementById('journalFamiliesValue').textContent = familyCount;
+
+                const recentEl = document.getElementById('journalRecent');
+                recentEl.innerHTML = '';
+                outcomeJournalData.slice(-10).reverse().forEach(entry => {
+                    const item = document.createElement('div');
+                    item.className = 'setup-summary-item';
+                    const smc = entry.smc_summary || {};
+                    item.innerHTML = `
+                        <strong>${new Date(entry.timestamp).toLocaleString()}</strong><br>
+                        ${entry.setup_family || 'unknown'} | ${entry.setup_type || '-'} | ${entry.outcome || 'pending'} | RR: ${entry.outcome_rr !== null && entry.outcome_rr !== undefined ? Number(entry.outcome_rr).toFixed(2) : '-'}<br>
+                        SMC: BOS ${smc.bos ?? 'none'} | CHoCH ${smc.choch ?? 'none'} | FVG ${formatSmcValue(smc, 'fair_value_gap')}<br>
+                        Notes: ${entry.notes || 'No notes'}
+                    `;
+                    recentEl.appendChild(item);
+                });
+            } catch (error) {
+                showStatus('Error loading outcome journal: ' + error.message, 'error');
+            }
         }
 
         // Update chart
@@ -580,8 +1143,13 @@
             try {
                 const response = await fetch('/api/backtest');
                 if (response.ok) {
-                    backtestData = await response.json();
+                    const payload = await response.json();
+                    backtestData = payload.results || [];
+                    backtestSummary = payload.summary || {};
                     updateBacktestDisplay();
+                    populateFamilyFilter();
+                    populateSetupFilter();
+                    renderDetailedBacktestTable();
                     document.getElementById('backtestSection').style.display = 'block';
                 } else {
                     throw new Error('Failed to load backtest data');
@@ -591,9 +1159,62 @@
             }
         }
 
+        async function optimizeStrategy() {
+            try {
+                const response = await fetch('/api/optimize', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ cycles: 5, target_win_rate: 55, target_rr: 1.8 })
+                });
+                if (!response.ok) {
+                    throw new Error('Failed to optimize strategy');
+                }
+                const report = await response.json();
+                const summaryEl = document.getElementById('optimizationSummary');
+                const cyclesEl = document.getElementById('optimizationCycles');
+                summaryEl.innerHTML = `
+                    <div class="setup-summary-item">Accepted: ${report.accepted ? 'Yes' : 'No'}</div>
+                    <div class="setup-summary-item">Best cycle: ${report.best_cycle}</div>
+                    <div class="setup-summary-item">Best recommended win rate: ${Number(report.best_win_rate ?? 0).toFixed(1)}%</div>
+                    <div class="setup-summary-item">Best average RR: ${Number(report.best_avg_rr ?? 0).toFixed(2)}</div>
+                `;
+                cyclesEl.innerHTML = '';
+                (report.cycles || []).forEach(cycle => {
+                    const item = document.createElement('div');
+                    item.className = 'setup-summary-item';
+                    item.innerHTML = `
+                        <strong>Cycle ${cycle.cycle}</strong><br>
+                        Win rate: ${Number(cycle.win_rate ?? 0).toFixed(1)}% |
+                        Recommended win rate: ${Number(cycle.recommended_win_rate ?? 0).toFixed(1)}% |
+                        Avg RR: ${Number(cycle.avg_rr ?? 0).toFixed(2)}<br>
+                        Recommended trades: ${cycle.recommended_count ?? 0}/${cycle.total_signals ?? 0}<br>
+                        Adjustments: ${(cycle.adjustments || []).join(' ') || 'None'}
+                    `;
+                    cyclesEl.appendChild(item);
+                });
+                document.getElementById('optimizationSection').style.display = 'block';
+            } catch (error) {
+                showStatus('Error optimizing strategy: ' + error.message, 'error');
+            }
+        }
+
         // Update backtest display
         function updateBacktestDisplay() {
             if (!backtestData.length) return;
+
+            const symbol = document.getElementById('dashboardSymbol')?.textContent || 'EURUSD';
+            const timeframe = document.getElementById('dashboardTimeframe')?.textContent || 'H1';
+            const days = Number(document.getElementById('runtimeBacktestDays').value || 30);
+            const sessionFilter = document.getElementById('runtimeSessionFilter').value || 'all';
+            const sessionLabel = {
+                all: 'All candles',
+                Asian: 'Asian only',
+                London: 'London only',
+                'New York': 'New York only',
+            }[sessionFilter] || sessionFilter;
+            document.getElementById('backtestSummaryLabel').textContent =
+                `${symbol} ${timeframe} | ${days} days | ${sessionLabel}`;
+            document.getElementById('sessionModeValue').textContent = sessionLabel;
 
             // Calculate stats
             const totalSignals = backtestData.length;
@@ -651,6 +1272,180 @@
 
                 recentTradesEl.appendChild(tradeEl);
             });
+
+            const quality = backtestSummary?.quality || {};
+            const qualityEl = document.getElementById('qualitySummary');
+            qualityEl.innerHTML = `
+                <div class="setup-summary-item">A/B setups: ${quality.total ?? 0}</div>
+                <div class="setup-summary-item">Wins: ${quality.wins ?? 0}</div>
+                <div class="setup-summary-item">Losses: ${quality.losses ?? 0}</div>
+                <div class="setup-summary-item">Pending: ${quality.pending ?? 0}</div>
+                <div class="setup-summary-item">Win rate: ${Number(quality.win_rate ?? 0).toFixed(1)}%</div>
+                <div class="setup-summary-item">Share of all setups: ${Number(quality.share_of_all ?? 0).toFixed(1)}%</div>
+            `;
+
+            const breakdown = backtestSummary?.setup_breakdown || {};
+            const breakdownEl = document.getElementById('setupBreakdown');
+            breakdownEl.innerHTML = '';
+            Object.entries(breakdown).forEach(([setup, stats]) => {
+                const item = document.createElement('div');
+                item.className = 'setup-summary-item';
+                item.innerHTML = `
+                    <strong>${setup}</strong><br>
+                    Total: ${stats.total} | Wins: ${stats.wins} | Losses: ${stats.losses} | Pending: ${stats.pending}<br>
+                    A/B/C: ${stats.a_count}/${stats.b_count}/${stats.c_count}<br>
+                    Win rate: ${Number(stats.win_rate ?? 0).toFixed(1)}% | Loss rate: ${Number(stats.loss_rate ?? 0).toFixed(1)}% | Share: ${Number(stats.share_of_setups ?? 0).toFixed(1)}%
+                `;
+                breakdownEl.appendChild(item);
+            });
+
+            const familyBreakdown = backtestSummary?.family_breakdown || {};
+            const familyEl = document.getElementById('familyBreakdown');
+            familyEl.innerHTML = '';
+            Object.entries(familyBreakdown).forEach(([family, stats]) => {
+                const item = document.createElement('div');
+                item.className = 'setup-summary-item';
+                item.innerHTML = `
+                    <strong>${family}</strong><br>
+                    Total: ${stats.total} | Wins: ${stats.wins} | Losses: ${stats.losses} | Pending: ${stats.pending}<br>
+                    Win rate: ${Number(stats.win_rate ?? 0).toFixed(1)}% | Share: ${Number(stats.share_of_setups ?? 0).toFixed(1)}%
+                `;
+                familyEl.appendChild(item);
+            });
+        }
+
+        function populateSetupFilter() {
+            const select = document.getElementById('setupFilter');
+            const setups = [...new Set(backtestData.map(item => item.setup_type))].sort();
+            select.innerHTML = '<option value="all">All Setup Types</option>';
+            setups.forEach(setup => {
+                const option = document.createElement('option');
+                option.value = setup;
+                option.textContent = setup;
+                select.appendChild(option);
+            });
+        }
+
+        function populateFamilyFilter() {
+            const select = document.getElementById('familyFilter');
+            const families = [...new Set(backtestData.map(item => item.setup_family || 'unknown'))].sort();
+            select.innerHTML = '<option value="all">All Families</option>';
+            families.forEach(family => {
+                const option = document.createElement('option');
+                option.value = family;
+                option.textContent = family;
+                select.appendChild(option);
+            });
+        }
+
+        function formatRange(value) {
+            if (!value) return '-';
+            const low = value.low ?? value[0];
+            const high = value.high ?? value[1];
+            if (low === undefined || high === undefined) return '-';
+            return `${Number(low).toFixed(5)} - ${Number(high).toFixed(5)}`;
+        }
+
+        function formatSmcValue(smc, key) {
+            if (!smc) return '-';
+            const value = smc[key];
+            if (!value) return '-';
+            if (typeof value === 'string') return value;
+            return formatRange(value);
+        }
+
+        function getFilteredBacktestRows() {
+            const outcomeFilter = document.getElementById('outcomeFilter').value;
+            const gradeFilter = document.getElementById('gradeFilter').value;
+            const qualityFilter = document.getElementById('qualityFilter').value;
+            const familyFilter = document.getElementById('familyFilter').value;
+            const setupFilter = document.getElementById('setupFilter').value;
+
+            return backtestData.filter(item => {
+                const outcome = item.win === true ? 'win' : item.win === false ? 'loss' : 'pending';
+                if (outcomeFilter !== 'all' && outcome !== outcomeFilter) {
+                    return false;
+                }
+                if (gradeFilter !== 'all' && item.grade !== gradeFilter) {
+                    return false;
+                }
+                if (qualityFilter === 'quality' && !['A', 'B'].includes(item.grade)) {
+                    return false;
+                }
+                if (qualityFilter === 'recommended' && !item.recommended) {
+                    return false;
+                }
+                if (familyFilter !== 'all' && (item.setup_family || 'unknown') !== familyFilter) {
+                    return false;
+                }
+                if (setupFilter !== 'all' && item.setup_type !== setupFilter) {
+                    return false;
+                }
+                return true;
+            }).sort((a, b) => new Date(b.time) - new Date(a.time));
+        }
+
+        function renderDetailedBacktestTable() {
+            const rows = getFilteredBacktestRows();
+            const body = document.getElementById('tradeTableBody');
+            const detailCount = document.getElementById('detailCount');
+            body.innerHTML = '';
+            detailCount.textContent = `${rows.length} trades shown`;
+
+            rows.forEach(trade => {
+                const tr = document.createElement('tr');
+                const outcome = trade.win === true ? 'WIN' : trade.win === false ? 'LOSS' : 'PENDING';
+                const keyLevel = trade.active_levels?.POC
+                    ? `POC ${Number(trade.active_levels.POC).toFixed(5)}`
+                    : '-';
+                const tagText = Array.isArray(trade.setup_tags) && trade.setup_tags.length
+                    ? trade.setup_tags.join(', ')
+                    : '-';
+                const smc = trade.smc_summary || {};
+                tr.innerHTML = `
+                    <td>${new Date(trade.time).toLocaleString()}</td>
+                    <td>${trade.setup_family ?? 'unknown'}</td>
+                    <td>${trade.setup_type}</td>
+                    <td>${trade.grade}</td>
+                    <td>${outcome}</td>
+                    <td>${trade.bias ?? '-'}</td>
+                    <td>${trade.rr !== null && trade.rr !== undefined ? Number(trade.rr).toFixed(2) : '-'}</td>
+                    <td>${trade.hit_level ?? '-'}</td>
+                    <td>${tagText}</td>
+                    <td>${formatSmcValue(smc, 'order_block')}</td>
+                    <td>${formatSmcValue(smc, 'breaker_block')}</td>
+                    <td>${formatSmcValue(smc, 'fair_value_gap')}</td>
+                    <td>${trade.entry_zone ? `${Number(trade.entry_zone[0]).toFixed(5)} - ${Number(trade.entry_zone[1]).toFixed(5)}` : '-'}</td>
+                    <td>${keyLevel}</td>
+                    <td class="notes-cell">${trade.notes ?? ''}</td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+
+        function updateRuntimeSettingsDisplay(settings) {
+            const sessionFilter = settings.backtest_session_filter || 'all';
+            const sessionLabel = {
+                all: 'All candles',
+                Asian: 'Asian only',
+                London: 'London only',
+                'New York': 'New York only',
+            }[sessionFilter] || sessionFilter;
+            document.getElementById('runtimeSymbol').value = settings.symbol || 'EURUSD';
+            document.getElementById('runtimeTimeframe').value = settings.timeframe || 'H1';
+            document.getElementById('runtimeBacktestDays').value = String(settings.backtest_days ?? 30);
+            document.getElementById('runtimeBacktestBars').value = String(settings.backtest_bars ?? 300);
+            document.getElementById('runtimeSessionFilter').value = sessionFilter;
+            document.getElementById('runtimeSetupFocus').value = settings.setup_focus || '';
+            document.getElementById('runtimeMinRR').value = String(settings.min_rr ?? 1.2);
+            document.getElementById('dashboardSymbol').textContent = settings.symbol || 'EURUSD';
+            document.getElementById('dashboardTimeframe').textContent = settings.timeframe || 'H1';
+            document.getElementById('chartSubtitle').textContent =
+                `${settings.symbol || 'EURUSD'} ${settings.timeframe || 'H1'} • ${Number(settings.backtest_days ?? 30)} days • ${Number(settings.backtest_bars ?? 300)} bars`;
+            document.getElementById('chartBadge').textContent = sessionLabel;
+            document.getElementById('runtimeSettingsText').textContent =
+                `Chart pair: ${settings.symbol || 'EURUSD'} ${settings.timeframe || 'H1'} | Backtest: ${Number(settings.backtest_days ?? 30)} days / ${Number(settings.backtest_bars ?? 300)} bars | ${sessionLabel} | Focus: ${settings.setup_focus || 'All setups'} | Min RR: ${Number(settings.min_rr ?? 1.2).toFixed(2)}`;
+            document.getElementById('sessionRuleValue').textContent = `Mode: ${sessionLabel}`;
         }
 
         // Show status message
@@ -683,10 +1478,44 @@
             loadBacktestData();
         });
 
+        document.getElementById('retrainBtn').addEventListener('click', () => {
+            socket.emit('retrain_model');
+            showStatus('Retraining recent model...', 'info');
+        });
+
+        document.getElementById('applyRuntimeFiltersBtn').addEventListener('click', () => {
+            const symbol = document.getElementById('runtimeSymbol').value.trim().toUpperCase();
+            const timeframe = document.getElementById('runtimeTimeframe').value;
+            const backtest_days = Number(document.getElementById('runtimeBacktestDays').value) || 30;
+            const backtest_bars = Number(document.getElementById('runtimeBacktestBars').value) || 300;
+            const backtest_session_filter = document.getElementById('runtimeSessionFilter').value;
+            const min_rr = Number(document.getElementById('runtimeMinRR').value);
+            const setup_focus = document.getElementById('runtimeSetupFocus').value;
+            socket.emit('update_settings', { symbol, timeframe, backtest_days, backtest_bars, backtest_session_filter, min_rr, setup_focus });
+            showStatus('Applying runtime filters...', 'info');
+        });
+
+        ['outcomeFilter', 'gradeFilter', 'qualityFilter', 'familyFilter', 'setupFilter'].forEach(id => {
+            document.getElementById(id).addEventListener('change', () => {
+                renderDetailedBacktestTable();
+            });
+        });
+
         // Socket event handlers
         socket.on('signal_update', (signal) => {
             updateSignalDisplay(signal);
             showStatus('Signal updated', 'info');
+        });
+
+        socket.on('analytics_update', () => {
+            // live-only view: analytics panels are hidden
+        });
+
+        socket.on('settings_update', (settings) => {
+            updateRuntimeSettingsDisplay(settings);
+            loadInitialData();
+            loadBacktestData();
+            showStatus('Runtime settings updated', 'info');
         });
 
         socket.on('status', (data) => {
